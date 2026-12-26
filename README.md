@@ -6,6 +6,14 @@ Ten small AR and VR projects that open in your browser. Each is one short JavaSc
 
 **[Open the projects](https://chhavi-gg.github.io/ten-webxr-projects/)**
 
+| Before you start | |
+| --- | --- |
+| **Who it's for** | People who finished a few lessons and ask "what do I build now?" |
+| **Know first** | Some JavaScript. [WebXR Lessons](https://github.com/chhavi-gg/webxr-lessons) first helps |
+| **Why it matters** | You learn AR and VR by finishing small things, not by starting big ones |
+| **At the end** | Ten small apps that work with a mouse, a phone and a headset |
+| **Time and cost** | 1 to 2 hours each, free. No headset needed |
+
 ## Start
 
 Open any project from the page above. To change the code, copy it to your computer:
@@ -146,13 +154,19 @@ Open this page in two windows side by side. Hit the ball. Two windows of the sam
 
 **You learn:** Sharing a room: send little, and fill in the gaps.
 
-## Make it yours
+## Three ideas to try
 
-- **1:** give every ball its own sound.
-- **3:** make small, fast balloons worth more points.
-- **5:** add up three walls to get the length of a room.
-- **8:** save the building with `localStorage`, so it is still there tomorrow.
-- **10:** give each visitor a name above their head.
+- **Easy:** **Project 1:** give every ball its own sound.
+- **Medium:** **Project 5:** add up three walls to get the length of a room.
+- **Harder:** **Project 10:** give each visitor a name above their head.
+
+## Where this is used at work
+
+Measuring, pressing buttons and meeting in a shared room are the building blocks of training and design apps in VR.
+
+## Next step
+
+Choose one project, make it better than this one, and record a 30-second video of it. Then go on with [the AR/VR path](https://github.com/chhavi-gg/xr-developer-roadmap).
 
 ## If something goes wrong
 
