@@ -1,13 +1,13 @@
 // 10. Open this page in two windows. You see each other move, and share one ball.
 import * as THREE from 'three';
-import { makeRoom, mesh, label, LIME, CORAL, BLUE, INK } from '../kit.js';
+import { makeRoom, mesh, label, RED, GOLD, BLUE, INK } from '../kit.js';
 
 const place = Math.random() * Math.PI * 2; // everyone starts somewhere on a circle around the ball
 const { scene, camera, on, pointers } = makeRoom({ eye: [Math.sin(place) * 2.2, 1.6, Math.cos(place) * 2.2], look: [0, 1.2, 0], stand: { x: Math.sin(place) * 1.8, z: Math.cos(place) * 1.8, face: place } });
 // This channel joins windows of the same browser. To join people far apart, send the same messages through a server.
 const channel = new BroadcastChannel('ten-webxr-projects-room');
 const me = crypto.randomUUID(), others = new Map();
-const ball = mesh(new THREE.IcosahedronGeometry(0.2, 3), LIME, 0, 1.2, 0, scene);
+const ball = mesh(new THREE.IcosahedronGeometry(0.2, 3), RED, 0, 1.2, 0, scene);
 const sign = label('Open this page in a second window', { width: 2, height: 0.16 });
 sign.position.set(0, 1.95, 0);
 sign.rotation.y = place; // it faces you
@@ -15,7 +15,7 @@ scene.add(sign);
 const game = { others, ball, me, kicks: 0 };
 
 function person(id) {
-  const body = new THREE.Group(), color = [CORAL, BLUE, '#ffc02e'][parseInt(id.slice(0, 4), 16) % 3];
+  const body = new THREE.Group(), color = [GOLD, BLUE, '#ffc02e'][parseInt(id.slice(0, 4), 16) % 3];
   const head = new THREE.Group();
   mesh(new THREE.BoxGeometry(0.22, 0.26, 0.22), color, 0, 0, 0, head);
   mesh(new THREE.BoxGeometry(0.24, 0.08, 0.06), INK, 0, 0.03, -0.11, head); // the visor shows where they look

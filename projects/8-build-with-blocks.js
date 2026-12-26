@@ -1,6 +1,6 @@
 // 8. Take a block, put it down, and it clicks into place.
 import * as THREE from 'three';
-import { makeRoom, mesh, LIME, CORAL, BLUE } from '../kit.js';
+import { makeRoom, mesh, RED, GOLD, BLUE } from '../kit.js';
 
 const { scene, on, pointers } = makeRoom({ eye: [0, 1.55, 0.5], look: [0, 0.9, -0.9] });
 const SIZE = 0.12, TOP = 0.75, HALF = 4; // one block, the table height, and blocks from the middle to the edge
@@ -13,7 +13,7 @@ scene.add(lines);
 const blocks = [];
 const cell = (v) => Math.round((v - SIZE / 2) / SIZE) * SIZE + SIZE / 2;
 function add(color, x, level, z) { blocks.push(mesh(new THREE.BoxGeometry(SIZE * 0.98, SIZE * 0.98, SIZE * 0.98), color, x, TOP + SIZE * (level + 0.5), z, scene)); }
-[LIME, CORAL, BLUE, '#ffffff'].forEach((color, i) => { for (let k = 0; k < 4; k++) add(color, (i - 1.5) * SIZE * 2, k % 2, -0.9 + (k < 2 ? 1 : 3) * SIZE / 2 + SIZE); });
+[RED, GOLD, BLUE, '#ffffff'].forEach((color, i) => { for (let k = 0; k < 4; k++) add(color, (i - 1.5) * SIZE * 2, k % 2, -0.9 + (k < 2 ? 1 : 3) * SIZE / 2 + SIZE); });
 
 const ghost = new THREE.Mesh(new THREE.BoxGeometry(SIZE, SIZE, SIZE), new THREE.MeshBasicMaterial({ color: '#0d0d0d', wireframe: true }));
 ghost.visible = false;

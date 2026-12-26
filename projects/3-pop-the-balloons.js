@@ -1,6 +1,6 @@
 // 3. Pop as many balloons as you can in 30 seconds.
 import * as THREE from 'three';
-import { makeRoom, mesh, label, LIME, CORAL, BLUE } from '../kit.js';
+import { makeRoom, mesh, label, RED, GOLD, BLUE } from '../kit.js';
 
 const { scene, on } = makeRoom({ look: [0, 1.6, -2] });
 const sign = label('Pop one to start', { width: 1.5, height: 0.18 });
@@ -14,7 +14,7 @@ function send(balloon) { // back to the floor, in a new place
   balloon.speed = 0.4 + Math.random() * 0.5;
 }
 for (let i = 0; i < 12; i++) {
-  const balloon = mesh(shape, [LIME, CORAL, BLUE, '#ffffff'][i % 4], 0, 0, 0, scene);
+  const balloon = mesh(shape, [RED, GOLD, BLUE, '#ffffff'][i % 4], 0, 0, 0, scene);
   send(balloon);
   balloon.position.y = 0.4 + i * 0.15;
   game.balloons.push(balloon);

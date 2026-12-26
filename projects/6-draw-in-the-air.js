@@ -1,12 +1,12 @@
 // 6. Hold and move to draw in the air.
 import * as THREE from 'three';
-import { makeRoom, mesh, LIME, CORAL, BLUE, INK } from '../kit.js';
+import { makeRoom, mesh, RED, GOLD, BLUE, INK } from '../kit.js';
 
 const { scene, on, pointers } = makeRoom({ turn: false, look: [0, 1.4, -1.5] });
-const COLORS = [CORAL, BLUE, LIME, INK];
+const COLORS = [GOLD, BLUE, RED, INK];
 const pots = COLORS.map((color, i) => Object.assign(mesh(new THREE.SphereGeometry(0.06, 24, 16), color, (i - 1.5) * 0.2, 0.95, -0.6, scene), { paint: color }));
 const trash = mesh(new THREE.BoxGeometry(0.11, 0.11, 0.11), '#ffffff', 0.55, 0.95, -0.6, scene);
-const game = { strokes: [], color: CORAL };
+const game = { strokes: [], color: GOLD };
 
 on('down', (pointer) => {
   const pot = pointer.hits(pots)[0], clear = pointer.hits(trash)[0];

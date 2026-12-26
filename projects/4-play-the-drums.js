@@ -1,12 +1,12 @@
 // 4. Eight pads that play notes. Press them, or hit them with your controllers.
 import * as THREE from 'three';
-import { makeRoom, mesh, LIME, CORAL, BLUE } from '../kit.js';
+import { makeRoom, mesh, RED, GOLD, BLUE } from '../kit.js';
 
 const { scene, on, pointers } = makeRoom({ eye: [0, 1.6, 0.35], look: [0, 0.85, -0.8] });
 const NOTES = [262, 294, 330, 392, 440, 523, 587, 659]; // these notes always sound good together
 const pads = NOTES.map((note, i) => {
   const angle = (i - 3.5) * 0.3;
-  const pad = mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.05, 40), [CORAL, '#ffffff', BLUE, LIME][i % 4], Math.sin(angle) * 0.85, 0.95, -Math.cos(angle) * 0.85, scene);
+  const pad = mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.05, 40), [GOLD, '#ffffff', BLUE, RED][i % 4], Math.sin(angle) * 0.85, 0.95, -Math.cos(angle) * 0.85, scene);
   mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.93, 8), '#0d0d0d', pad.position.x, 0.465, pad.position.z, scene);
   return Object.assign(pad, { note, glow: 0 });
 });

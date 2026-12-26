@@ -1,9 +1,9 @@
 // 9. Three buttons you push with your fingertip. They run a small traffic light.
 import * as THREE from 'three';
-import { makeRoom, mesh, CORAL, LIME, INK } from '../kit.js';
+import { makeRoom, mesh, RED, INK } from '../kit.js';
 
 const { scene, renderer, rig, on, pointers } = makeRoom({ eye: [0, 1.5, 0.75], look: [0, 1.52, -0.8] });
-const YELLOW = '#ffc02e', COLORS = [CORAL, YELLOW, LIME];
+const YELLOW = '#ffc02e', GREEN = '#2fa86b', COLORS = [RED, YELLOW, GREEN];
 mesh(new THREE.BoxGeometry(0.62, 0.24, 0.04), '#ffffff', 0, 1.05, -0.5, scene);
 mesh(new THREE.BoxGeometry(0.3, 0.8, 0.16), INK, 0, 1.68, -1.3, scene);
 const lamps = COLORS.map((color, i) => mesh(new THREE.SphereGeometry(0.095, 32, 24), color, 0, 1.92 - i * 0.24, -1.2, scene));

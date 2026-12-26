@@ -1,9 +1,9 @@
 // 1. Point at a ball and press. It changes colour.
 import * as THREE from 'three';
-import { makeRoom, mesh, LIME, CORAL, BLUE, INK } from '../kit.js';
+import { makeRoom, mesh, RED, GOLD, BLUE, INK } from '../kit.js';
 
 const { scene, on, pointers } = makeRoom();
-const COLORS = ['#ffffff', LIME, CORAL, BLUE, INK];
+const COLORS = ['#ffffff', RED, GOLD, BLUE, INK];
 const balls = [];
 
 for (let row = 0; row < 4; row++) for (let i = 0; i < 6; i++) {

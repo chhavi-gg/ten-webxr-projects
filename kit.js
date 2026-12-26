@@ -2,7 +2,7 @@
 // A pointer is a mouse, a finger, a controller or a pinching hand. Your code treats them all the same.
 import * as THREE from 'three';
 
-export const LIME = '#c8ff2e', INK = '#0d0d0d', CORAL = '#ff6a4d', BLUE = '#3b7bff', SKY = '#eef3f6';
+export const RED = '#d92323', INK = '#101b33', GOLD = '#f5a524', BLUE = '#3b7bff', SKY = '#eef3f6';
 
 export function makeRoom({ mode = 'immersive-vr', eye = [0, 1.6, 1.2], look = [0, 1.2, -1.5], features = [], turn = true, stand = null } = {}) {
   const scene = new THREE.Scene();
@@ -89,7 +89,7 @@ export function makeRoom({ mode = 'immersive-vr', eye = [0, 1.6, 1.2], look = [0
   for (const i of [0, 1]) {
     const space = renderer.xr.getController(i), pointer = addPointer(space, 'controller');
     const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1.5)]), new THREE.LineBasicMaterial({ color: INK }));
-    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.012), new THREE.MeshBasicMaterial({ color: LIME }));
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.012), new THREE.MeshBasicMaterial({ color: RED }));
     space.add(line, dot);
     space.addEventListener('connected', (e) => {
       pointer.active = true;
@@ -176,7 +176,7 @@ export function label(text, { height = 0.1, width = 1.2, back = '#ffffff', color
     draw.fillStyle = color;
     draw.textAlign = 'center';
     draw.textBaseline = 'middle';
-    draw.font = `700 ${canvas.height * 0.52}px Montserrat, system-ui, sans-serif`;
+    draw.font = `700 ${canvas.height * 0.52}px Plus Jakarta Sans, system-ui, sans-serif`;
     draw.fillText(words, canvas.width / 2, canvas.height * 0.54, canvas.width * 0.94);
     texture.needsUpdate = true;
     sheet.text = words;

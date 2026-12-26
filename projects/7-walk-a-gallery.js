@@ -1,6 +1,6 @@
 // 7. A gallery you can walk through. Press the floor to go there.
 import * as THREE from 'three';
-import { makeRoom, mesh, LIME, CORAL, BLUE, INK } from '../kit.js';
+import { makeRoom, mesh, RED, GOLD, BLUE, INK } from '../kit.js';
 
 const { scene, camera, renderer, rig, floor, on, pointers } = makeRoom({ eye: [0, 1.6, 3], look: [0, 1.5, -3] });
 const wall = (w, x, z, turn) => { mesh(new THREE.BoxGeometry(w, 3.2, 0.1), '#ffffff', x, 1.6, z, scene).rotation.y = turn; };
@@ -14,10 +14,10 @@ function picture(seed) {
   canvas.width = 640;
   canvas.height = 480;
   const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; // the same seed gives the same picture
-  draw.fillStyle = [LIME, '#ffffff', CORAL, '#ffffff', BLUE][Math.floor(random() * 5)];
+  draw.fillStyle = [RED, '#ffffff', GOLD, '#ffffff', BLUE][Math.floor(random() * 5)];
   draw.fillRect(0, 0, 640, 480);
   for (let i = 0; i < 9; i++) {
-    draw.fillStyle = [INK, CORAL, BLUE, LIME, '#ffffff'][Math.floor(random() * 5)];
+    draw.fillStyle = [INK, GOLD, BLUE, RED, '#ffffff'][Math.floor(random() * 5)];
     const x = Math.floor(random() * 8) * 80, y = Math.floor(random() * 6) * 80, size = 80 + Math.floor(random() * 3) * 80;
     draw.beginPath();
     if (random() < 0.5) draw.arc(x, y, size / 2, 0, 7); else draw.rect(x, y, size, 80);

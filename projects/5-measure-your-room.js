@@ -1,6 +1,6 @@
 // 5. A tape measure. Mark two spots and read the distance. Best on an AR phone.
 import * as THREE from 'three';
-import { makeRoom, mesh, label, LIME, INK } from '../kit.js';
+import { makeRoom, mesh, label, RED, INK } from '../kit.js';
 
 const { scene, camera, renderer, floor, on, pointers } = makeRoom({ mode: 'immersive-ar', features: ['hit-test'], eye: [0, 1.6, 1], look: [0, 0.2, -1] });
 const ring = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.065, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: INK }));
@@ -47,7 +47,7 @@ on('down', () => {
   if (!ring.visible) return;
   mesh(new THREE.SphereGeometry(0.018), INK, ring.position.x, ring.position.y, ring.position.z, scene);
   if (game.start) { game.start = null; return; } // the second spot
-  const line = { from: ring.position.clone(), bar: mesh(new THREE.BoxGeometry(0.014, 0.014, 1), LIME, 0, 0, 0, scene), sign: label('0 cm', { width: 0.34, height: 0.1 }) };
+  const line = { from: ring.position.clone(), bar: mesh(new THREE.BoxGeometry(0.014, 0.014, 1), RED, 0, 0, 0, scene), sign: label('0 cm', { width: 0.34, height: 0.1 }) };
   scene.add(line.sign);
   game.lines.push(line);
   game.start = line;
